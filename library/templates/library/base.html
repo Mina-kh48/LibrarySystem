@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Library System{% endblock %}</title>
+
+
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            margin: 0;
+            background-color: #f5f6fa;
+            color: #2f3640;
+        }
+        header {
+            background-color: #273c75;
+            color: white;
+            padding: 12px 20px;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        nav ul li {
+            margin-right: 20px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        nav ul li a:hover {
+            color: #fbc531;
+        }
+        main {
+            padding: 25px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #dcdde1;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+        .divider {
+            margin-left: 10px;
+            color: #fbc531;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>📚 Library Management System</h2>
+        <nav>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+
+                {% if request.user.is_authenticated %}
+                    <li><a href="{% url 'my-borrows' %}">My Borrows</a></li>
+                    <li><a href="{% url 'student-profile' %}">Profile</a></li>
+                    <li><a href="{% url 'logout' %}">Logout</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                {% endif %}
+
+                {% if request.user.is_staff %}
+
+                    <li><a href="{% url 'student-list' %}">Students</a></li>
+                    <li><a href="{% url 'admin-book-list' %}">Books</a></li>
+                    <li><a href="{% url 'borrow-list' %}">Borrows</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Made by Mina | Library System © 2025</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends 'library/base.html' %}
+{% block title %}Confirm Delete Book{% endblock %}
+{% block content %}
+<h2>Confirm Delete Book</h2>
+<p>Are you sure you want to delete the book: <strong>{{ object.title }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+    <a href="{% url 'admin-book-list' %}"><button type="button">Cancel</button></a>
+</form>
+{% endblock %}

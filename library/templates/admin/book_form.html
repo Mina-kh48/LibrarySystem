@@ -1,0 +1,10 @@
+{% extends 'library/base.html' %}
+{% block title %}Add/Edit Book{% endblock %}
+{% block content %}
+<h2>{% if object %}Edit Book{% else %}Add Book{% endif %}</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% if object %}Update{% else %}Add{% endif %}</button>
+</form>
+{% endblock %}

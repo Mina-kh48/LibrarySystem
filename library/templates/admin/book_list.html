@@ -1,0 +1,115 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Admin Book List{% endblock %}
+
+{% block content %}
+<h2 style="color: #2b3a55; margin-bottom: 20px;">📚 Manage Books</h2>
+
+<!-- Search form -->
+<form method="get" class="mb-3">
+    <input type="text" name="q" placeholder="Search by title, author, publisher, category" value="{{ request.GET.q|default:'' }}">
+    <input type="number" name="start_year" placeholder="Start Year" value="{{ request.GET.start_year|default:'' }}">
+    <input type="number" name="end_year" placeholder="End Year" value="{{ request.GET.end_year|default:'' }}">
+    <button type="submit" style="
+        background-color: #007BFF;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+    ">Search</button>
+</form>
+
+<div style="margin-bottom: 15px;">
+    <a href="{% url 'admin-book-add' %}">
+        <button style="
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        ">+ Add New Book</button>
+    </a>
+</div>
+
+<div class="table-container" style="overflow-x:auto;">
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Publisher</th>
+                <th>Year</th>
+                <th>Category</th>
+                <th>ISBN</th>
+                <th>Copies</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books_list %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.publisher }}</td>
+                <td>{{ book.publication_year }}</td>
+                <td>{{ book.category }}</td>
+                <td>{{ book.isbn }}</td>
+                <td>{{ book.available_copies }}</td>
+                <td>
+                    <a href="{% url 'admin-book-edit' book.id %}"><button class="btn btn-edit">Edit</button></a>
+                    <a href="{% url 'admin-book-delete' book.id %}"><button class="btn btn-delete">Delete</button></a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="8" style="text-align:center;">No books found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+.table-container {
+    overflow-x: auto;
+}
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+.styled-table th, .styled-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+.styled-table th {
+    background-color: #2b3a55;
+    color: white;
+}
+.styled-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+.btn {
+    padding: 6px 10px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.btn-edit {
+    background-color: #007BFF;
+    color: white;
+    border: none;
+}
+.btn-delete {
+    background-color: #f44336;
+    color: white;
+    border: none;
+}
+.btn:hover {
+    opacity: 0.85;
+}
+</style>
+{% endblock %}

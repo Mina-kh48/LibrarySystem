@@ -1,0 +1,109 @@
+{% extends 'library/base.html' %}
+{% block title %}Manage Borrows{% endblock %}
+
+{% block content %}
+<h2 class="page-title">📘 Manage Borrow Records</h2>
+<form method="get" class="search-form" style="margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+    <input type="text" name="student" placeholder="Search by Student Username"
+           value="{{ request.GET.student }}" class="form-control" style="flex:1; min-width:200px;">
+    <input type="text" name="book" placeholder="Search by Book Title"
+           value="{{ request.GET.book }}" class="form-control" style="flex:1; min-width:200px;">
+    <button type="submit" class="btn btn-primary" style="padding: 6px 15px; border-radius: 6px;">Search</button>
+</form>
+<div class="table-container">
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student</th>
+                <th>Book</th>
+                <th>Borrow Date</th>
+                <th>Return Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for borrow in object_list %}
+            <tr>
+                <td>{{ borrow.id }}</td>
+                <td>{{ borrow.user.username }}</td>
+                <td>{{ borrow.book.title }}</td>
+                <td>{{ borrow.borrow_date }}</td>
+                <td>{{ borrow.return_date|default:"—" }}</td>
+                <td>
+                    {% if borrow.status|lower == "returned" %}
+                        <span style="color: green; font-weight: 600;">Returned</span>
+                    {% elif borrow.status|lower == "borrowed" %}
+                        <span style="color: orange; font-weight: 600;">Borrowed</span>
+                    {% else %}
+                        <span style="color: gray;">{{ borrow.status }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'borrow-edit' borrow.id %}" class="btn btn-edit">Edit</a>
+                    <a href="{% url 'borrow-delete' borrow.id %}" class="btn btn-delete">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">No borrow records found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="actions">
+    <a href="{% url 'borrow-add' %}" class="btn btn-add">➕ Add New Borrow</a>
+</div>
+
+<style>
+.page-title {
+    margin-bottom: 20px;
+    color: #2b3a55;
+}
+.table-container {
+    overflow-x: auto;
+}
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+.styled-table th, .styled-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+.styled-table th {
+    background-color: #2b3a55;
+    color: #fff;
+}
+.styled-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+.btn {
+    padding: 6px 10px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 13px;
+}
+.btn-edit {
+    background-color: #4CAF50;
+    color: white;
+}
+.btn-delete {
+    background-color: #f44336;
+    color: white;
+}
+.btn-add {
+    background-color: #007BFF;
+    color: white;
+}
+.btn:hover {
+    opacity: 0.85;
+}
+.actions {
+    text-align: right;
+}
+</style>
+{% endblock %}

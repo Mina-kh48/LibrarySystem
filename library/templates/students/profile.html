@@ -1,0 +1,66 @@
+{% extends 'library/base.html' %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="page-title text-center">👤 My Profile</h2>
+
+    <div class="table-container">
+        <table class="styled-table mx-auto">
+            <tbody>
+                <tr>
+                    <th>Username</th>
+                    <td>{{ user.username }}</td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td>{{ user.email|default:"—" }}</td>
+                </tr>
+                <tr>
+                    <th>Phone Number</th>
+                    <td>{{ student.phone_number|default:"—" }}</td>
+                </tr>
+                <tr>
+                    <th>Address</th>
+                    <td>{{ student.address|default:"—" }}</td>
+                </tr>
+                <tr>
+                    <th>Enrollment Date</th>
+                    <td>{{ student.enrollment_date|date:"Y-m-d" }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'edit-profile' %}" class="btn btn-primary px-4 py-2" style="border-radius: 25px;">
+            ✏️ Edit Profile
+        </a>
+    </div>
+</div>
+
+<style>
+.page-title {
+    color: #2b3a55;
+    margin-bottom: 25px;
+}
+.styled-table {
+    width: 60%;
+    border-collapse: collapse;
+    background-color: #fff;
+}
+.styled-table th, .styled-table td {
+    border: 1px solid #ccc;
+    padding: 12px 15px;
+    text-align: left;
+}
+.styled-table th {
+    background-color: #2b3a55;
+    color: #fff;
+    width: 35%;
+}
+.styled-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+</style>
+{% endblock %}

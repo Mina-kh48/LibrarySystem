@@ -1,0 +1,11 @@
+{% extends 'library/base.html' %}
+{% block title %}Confirm Delete Student{% endblock %}
+{% block content %}
+<h2>Confirm Delete Student</h2>
+<p>Are you sure you want to delete the student: <strong>{{ object.full_name }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+    <a href="{% url 'student-list' %}"><button type="button">Cancel</button></a>
+</form>
+{% endblock %}

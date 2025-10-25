@@ -1,0 +1,123 @@
+{% extends 'library/base.html' %}
+{% block title %}My Borrowed Books{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4" style="font-weight: 600; color: #2b3a55;">📖 My Borrowed Books</h2>
+
+    <!-- Search Form -->
+    <form method="get" class="search-form" style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center;">
+        <input type="text" name="q" placeholder="Search by book title..."
+               value="{{ request.GET.q|default:'' }}"
+               style="padding: 10px 12px; border-radius: 8px; border: 1px solid #ccc; flex: 1; min-width: 180px;">
+
+        <input type="date" name="start_date"
+               value="{{ request.GET.start_date }}"
+               style="padding: 10px 12px; border-radius: 8px; border: 1px solid #ccc; min-width: 150px;">
+
+        <input type="date" name="end_date"
+               value="{{ request.GET.end_date }}"
+               style="padding: 10px 12px; border-radius: 8px; border: 1px solid #ccc; min-width: 150px;">
+
+        <button type="submit" style="
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        ">Search</button>
+    </form>
+
+    <!-- Borrow Table -->
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered shadow-sm" style="background-color: #fff;">
+            <thead style="background-color: #2b3a55; color: white;">
+                <tr>
+                    <th style="min-width: 50px;">ID</th>
+                    <th style="min-width: 200px;">Book Title</th>
+                    <th style="min-width: 120px;">Borrow Date</th>
+                    <th style="min-width: 120px;">Return Date</th>
+                    <th style="min-width: 100px;">Status</th>
+                    <th style="min-width: 120px;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for borrow in object_list %}
+                <tr>
+                    <td>{{ borrow.id }}</td>
+                    <td>{{ borrow.book.title }}</td>
+                    <td>{{ borrow.borrow_date }}</td>
+                    <td>{{ borrow.return_date|default:"—" }}</td>
+                    <td>
+                        {% if borrow.status|lower == "borrowed" %}
+                            <span style="color: #ffc107; font-weight: 600;">Borrowed</span>
+                        {% elif borrow.status|lower == "returned" %}
+                            <span style="color: #28a745; font-weight: 600;">Returned</span>
+                        {% else %}
+                            <span style="color: gray;">{{ borrow.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if user.is_authenticated and not user.is_staff and borrow.status|lower == "borrowed" %}
+                            <form action="{% url 'return-book' borrow.id %}" method="post" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-success btn-sm rounded-pill px-3">Return</button>
+                            </form>
+                        {% else %}
+                            <span class="text-muted">—</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">You have no borrowed books.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'book-list' %}" class="btn btn-primary px-4 py-2" style="border-radius: 25px; font-weight: 500;">
+            📚 Browse Books
+        </a>
+    </div>
+</div>
+
+<style>
+body {
+    background-color: #f4f6f8;
+}
+
+/* Table */
+table th, table td {
+    vertical-align: middle !important;text-align: center;
+}
+table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* Buttons */
+.btn-success {
+    background-color: #28a745;
+    border: none;
+}
+.btn-success:hover {
+    background-color: #218838;
+}
+.btn-primary {
+    background-color: #007BFF;
+    border: none;
+}
+.btn-primary:hover {
+    background-color: #0069d9;
+}
+
+/* Inputs */
+.search-form input, .search-form button {
+    font-size: 14px;
+}
+</style>
+{% endblock %}
